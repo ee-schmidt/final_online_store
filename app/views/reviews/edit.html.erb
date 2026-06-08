@@ -1,0 +1,7 @@
+<% content_for :title, "Edit review" %>
+
+<h1>Edit your review for <%= @product.name %></h1>
+
+<%= render "form", product: @product, review: @review %>
+
+<p><%= link_to "Back to product", @product %></p>

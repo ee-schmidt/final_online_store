@@ -1,0 +1,43 @@
+<% content_for :title, "Manage Products" %>
+
+<div class="admin-page-header">
+  <div>
+    <h1>Manage Products</h1>
+    <p class="page-subtitle"><%= link_to "Admin Dashboard", admin_root_path %> / Products</p>
+  </div>
+  <%= link_to "Add Product", new_admin_product_path, class: "btn btn-primary" %>
+</div>
+
+<% if @products.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Rating</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td>
+            <strong><%= product.name %></strong>
+            <div class="table-subtext"><%= truncate(product.description, length: 60) %></div>
+          </td>
+          <td><%= product.category %></td>
+          <td><%= number_to_currency(product.price) %></td>
+          <td><%= product.average_rating %> / 5</td>
+          <td class="table-actions">
+            <%= link_to "View", product_path(product), class: "btn btn-ghost btn-sm" %>
+            <%= link_to "Edit", edit_admin_product_path(product), class: "btn btn-ghost btn-sm" %>
+            <%= button_to "Delete", admin_product_path(product), method: :delete, class: "btn btn-danger btn-sm", form: { data: { turbo_confirm: "Delete this product?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty-state">No products yet. <%= link_to "Add your first product", new_admin_product_path %>.</p>
+<% end %>

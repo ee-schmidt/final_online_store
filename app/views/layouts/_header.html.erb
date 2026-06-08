@@ -1,0 +1,36 @@
+<header class="site-header">
+  <div class="header-inner">
+    <%= link_to root_path, class: "brand" do %>
+      <%= image_tag("logo.png", alt: "Online Store logo") %>
+      <span>Online Store</span>
+    <% end %>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <%= link_to "Home", root_path, class: nav_link_class("shopper") %>
+      <%= link_to "Products", products_path, class: nav_link_class("products") %>
+      <% if logged_in? %>
+        <%= link_to admin? ? "Orders" : "My Orders", orders_path, class: nav_link_class("orders") %>
+      <% end %>
+      <% if admin? %>
+        <%= link_to "Admin", admin_root_path, class: "nav-link nav-link-admin #{'active' if controller.class.name.start_with?('Admin::')}" %>
+      <% end %>
+    </nav>
+
+    <div class="account-nav">
+      <% if logged_in? %>
+        <div class="account-chip">
+          <span class="account-name"><%= current_user.name %></span>
+          <% if admin? %>
+            <span class="role-badge role-badge-admin">Admin</span>
+          <% else %>
+            <span class="role-badge role-badge-customer">Customer</span>
+          <% end %>
+        </div>
+        <%= button_to "Logout", logout_path, method: :delete, class: "btn btn-ghost" %>
+      <% else %>
+        <%= link_to "Log in", login_path, class: "btn btn-ghost" %>
+        <%= link_to "Sign up", signup_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</header>

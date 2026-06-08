@@ -1,0 +1,42 @@
+<%= form_with(model: [:admin, product], class: "admin-form") do |form| %>
+  <% if product.errors.any? %>
+    <div class="flash flash-alert">
+      <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
+      <ul>
+        <% product.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :description %>
+    <%= form.textarea :description, rows: 6 %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :category %>
+    <%= form.text_field :category %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :image, "Image filename" %>
+    <%= form.text_field :image %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :price %>
+    <%= form.text_field :price %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", admin_products_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

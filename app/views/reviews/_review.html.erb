@@ -1,0 +1,15 @@
+<div id="<%= dom_id review %>" class="review">
+  <p>
+    <strong><%= review.user.name %></strong>
+    — <%= review.rating %> / 5 stars
+    <em>(<%= review.created_at.to_fs(:long) %>)</em>
+  </p>
+  <p><%= review.comment %></p>
+
+  <% if logged_in? && review.user_id == current_user.id %>
+    <p>
+      <%= link_to "Edit", edit_product_review_path(review.product, review) %>
+      <%= button_to "Delete", product_review_path(review.product, review), method: :delete %>
+    </p>
+  <% end %>
+</div>

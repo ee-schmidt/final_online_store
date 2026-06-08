@@ -1,0 +1,41 @@
+<aside class="sidebar">
+  <section class="sidebar-card cart-card">
+    <%= render "carts/cart", cart: @cart if @cart %>
+  </section>
+
+  <% if logged_in? %>
+    <section class="sidebar-card account-card">
+      <h3>Your Account</h3>
+      <p class="account-greeting">Hello, <strong><%= current_user.name %></strong></p>
+      <ul class="sidebar-links">
+        <li><%= link_to "My Orders", orders_path %></li>
+        <% if admin? %>
+          <li><%= link_to "Admin Dashboard", admin_root_path %></li>
+          <li><%= link_to "Manage Products", admin_products_path %></li>
+          <li><%= link_to "All Orders", admin_orders_path %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% else %>
+    <section class="sidebar-card account-card">
+      <h3>Get Started</h3>
+      <p>Create an account to check out and leave reviews.</p>
+      <div class="sidebar-actions">
+        <%= link_to "Sign up", signup_path, class: "btn btn-primary btn-block" %>
+        <%= link_to "Log in", login_path, class: "btn btn-ghost btn-block" %>
+      </div>
+    </section>
+  <% end %>
+
+  <% if admin? && controller.class.name.start_with?("Admin::") %>
+    <section class="sidebar-card admin-card">
+      <h3>Admin Menu</h3>
+      <ul class="sidebar-links">
+        <li><%= link_to "Dashboard", admin_root_path %></li>
+        <li><%= link_to "Products", admin_products_path %></li>
+        <li><%= link_to "Orders", admin_orders_path %></li>
+        <li><%= link_to "View Storefront", root_path %></li>
+      </ul>
+    </section>
+  <% end %>
+</aside>

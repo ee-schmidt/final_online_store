@@ -1,0 +1,15 @@
+<% content_for :title, "Admin Dashboard" %>
+
+<div class="admin-page-header">
+  <div>
+    <h1>Admin Dashboard</h1>
+    <p class="page-subtitle">Manage products, orders, and monitor store activity.</p>
+  </div>
+  <%= link_to "View Storefront", root_path, class: "btn btn-ghost" %>
+</div>
+
+<div class="admin-quick-actions">
+  <%= link_to "Add Product", new_admin_product_path, class: "btn btn-primary" %>
+  <%= link_to "Manage Products", admin_products_path, class: "btn btn-ghost" %>
+  <%= link_to "All Orders", admin_orders_path, class: "btn btn-ghost" %>
+</div>

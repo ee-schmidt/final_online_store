@@ -1,0 +1,12 @@
+<% content_for :title, "Edit Product" %>
+
+<div class="admin-page-header">
+  <div>
+    <h1>Edit Product</h1>
+    <p class="page-subtitle"><%= link_to "Admin Dashboard", admin_root_path %> / <%= link_to "Products", admin_products_path %> / <%= @product.name %></p>
+  </div>
+</div>
+
+<div class="form-card">
+  <%= render "form", product: @product %>
+</div>

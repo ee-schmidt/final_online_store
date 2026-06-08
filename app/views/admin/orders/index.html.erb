@@ -1,0 +1,39 @@
+<% content_for :title, "All Orders" %>
+
+<div class="admin-page-header">
+  <div>
+    <h1>All Orders</h1>
+    <p class="page-subtitle"><%= link_to "Admin Dashboard", admin_root_path %> / Orders</p>
+  </div>
+</div>
+
+<% if @orders.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Customer</th>
+        <th>Email</th>
+        <th>Payment</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td>#<%= order.id %></td>
+          <td><%= order.user&.name || order.name %></td>
+          <td><%= order.email %></td>
+          <td><%= order.paytype %></td>
+          <td><%= order.created_at.to_fs(:short) %></td>
+          <td class="table-actions">
+            <%= link_to "View", admin_order_path(order), class: "btn btn-ghost btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="empty-state">No orders yet.</p>
+<% end %>

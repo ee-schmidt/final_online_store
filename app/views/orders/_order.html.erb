@@ -1,0 +1,26 @@
+<div id="<%= dom_id order %>">
+  <div>
+    <strong>Placed:</strong>
+    <%= order.created_at.to_fs(:long) %>
+  </div>
+
+  <div>
+    <strong>Name:</strong>
+    <%= order.name %>
+  </div>
+
+  <div>
+    <strong>Address:</strong>
+    <%= order.address %>
+  </div>
+
+  <div>
+    <strong>Email:</strong>
+    <%= order.email %>
+  </div>
+
+  <div>
+    <strong>Payment:</strong>
+    <%= order.paytype %>
+  </div>
+</div>

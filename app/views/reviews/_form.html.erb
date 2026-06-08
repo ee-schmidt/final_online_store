@@ -1,0 +1,25 @@
+<%= form_with(model: [ product, review ]) do |form| %>
+  <% if review.errors.any? %>
+    <div id="notice">
+      <ul>
+        <% review.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :rating, style: "display: block" %>
+    <%= form.select :rating, (1..5).map { |n| [ "#{n} stars", n ] }, include_blank: "Select rating" %>
+  </div>
+
+  <div>
+    <%= form.label :comment, style: "display: block" %>
+    <%= form.textarea :comment, rows: 4 %>
+  </div>
+
+  <div>
+    <%= form.submit review.persisted? ? "Update review" : "Submit review" %>
+  </div>
+<% end %>

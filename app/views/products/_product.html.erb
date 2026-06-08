@@ -1,0 +1,29 @@
+<div class="products">
+  <div id="<%= dom_id(product) %>"
+       class="<%= cycle('list_line_odd', 'list_line_even') %>">
+
+    <div class="product-image">
+      <%= image_tag(product.image) %>
+    </div>
+
+    <div class="product-info">
+
+      <div class="product-name">
+        <%= product.name %>
+      </div>
+
+      <div class="product-description">
+        <%= product.description %>
+      </div>
+
+      <div class="product-price">
+        <%= number_to_currency(product.price) %>
+      </div>
+
+      <div class="product-category">
+        <strong>Category:</strong> <%= product.category %>
+      </div>
+
+    </div>
+  </div>
+</div>

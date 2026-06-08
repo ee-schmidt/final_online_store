@@ -1,0 +1,7 @@
+<% content_for :title, "Checkout" %>
+
+<h1>Checkout</h1>
+
+<%= render "form", order: @order %>
+
+<p><%= link_to "Back to cart", @cart %></p>

@@ -1,0 +1,30 @@
+<% content_for :title, "Products" %>
+
+<h1>Products</h1>
+
+<%= render "search" %>
+
+<div id="products">
+  <% @products.each do |product| %>
+    <%= render product %>
+    <p class="product-list-links">
+      <%= link_to "View product", product, class: "btn btn-ghost btn-sm" %>
+      <% if product.reviews.any? %>
+        <span class="product-rating-badge"><%= product.average_rating %> / 5</span>
+      <% end %>
+      <% if admin? %>
+        <%= link_to "Edit", edit_admin_product_path(product), class: "btn btn-ghost btn-sm" %>
+      <% end %>
+    </p>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <p class="empty-state">No products match your search.</p>
+<% end %>
+
+<% if admin? %>
+  <div class="admin-inline-actions">
+    <%= link_to "Manage all products in Admin", admin_products_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

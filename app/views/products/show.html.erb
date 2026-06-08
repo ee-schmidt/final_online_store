@@ -1,0 +1,38 @@
+<% content_for :title, @product.name %>
+
+<%= render @product %>
+
+<div class="product-actions">
+  <%= button_to "Add to Cart", cartitems_path(product_id: @product.id), class: "btn btn-primary" %>
+  <%= link_to "Back to products", products_path, class: "btn btn-ghost" %>
+  <% if admin? %>
+    <%= link_to "Edit in Admin", edit_admin_product_path(@product), class: "btn btn-ghost" %>
+    <%= button_to "Delete", admin_product_path(@product), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete this product?" } } %>
+  <% end %>
+</div>
+
+<div class="product-rating">
+  <h2>Customer Reviews</h2>
+  <p>
+    <strong>Average rating:</strong>
+    <%= @product.average_rating %> / 5
+    (<%= pluralize(@product.reviews.count, "review") %>)
+  </p>
+</div>
+
+<% if logged_in? && !admin? %>
+  <div class="review-form">
+    <h3>Write a Review</h3>
+    <%= render "reviews/form", product: @product, review: @review %>
+  </div>
+<% elsif logged_in? %>
+  <p class="admin-review-note">You are logged in as an administrator. Customer accounts can leave reviews from the storefront.</p>
+<% else %>
+  <p><%= link_to "Log in", login_path %> to write a review.</p>
+<% end %>
+
+<div id="reviews">
+  <% @reviews.each do |review| %>
+    <%= render review %>
+  <% end %>
+</div>

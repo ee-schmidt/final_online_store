@@ -1,0 +1,31 @@
+<% content_for :title, "Order ##{@order.id}" %>
+
+<div class="admin-page-header">
+  <div>
+    <h1>Order #<%= @order.id %></h1>
+    <p class="page-subtitle"><%= link_to "Admin Dashboard", admin_root_path %> / <%= link_to "Orders", admin_orders_path %> / #<%= @order.id %></p>
+  </div>
+</div>
+
+<div class="detail-card">
+  <%= render "orders/order", order: @order %>
+
+  <% if @order.user %>
+    <p><strong>Account holder:</strong> <%= @order.user.name %> (<%= @order.user.email %>)</p>
+  <% end %>
+
+  <% if @order.cartitems.any? %>
+    <h2>Items</h2>
+    <ul class="order-items">
+      <% @order.cartitems.includes(:product).each do |item| %>
+        <li>
+          <%= item.product.name %>
+          — qty <%= item.quantity %>
+          — <%= number_to_currency(item.product.price * item.quantity) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
+
+<p><%= link_to "Back to all orders", admin_orders_path, class: "btn btn-ghost" %></p>

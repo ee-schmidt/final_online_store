@@ -1,0 +1,32 @@
+<div class="shopper">
+  <h1>Product Catalog</h1>
+
+  <%= render "products/search", form_url: root_path %>
+
+  <% @allproducts.each do |product| %>
+    <div class="entry">
+      <%= image_tag(product.image) %>
+
+      <h2><%= link_to product.name, product %></h2>
+
+      <p><%= product.description %></p>
+
+      <p><strong>Category:</strong> <%= product.category %></p>
+
+      <div class="price_line">
+        <span class="price">
+          <%= number_to_currency(product.price) %>
+        </span>
+        <% if product.reviews.any? %>
+          <span class="rating"><%= product.average_rating %> / 5</span>
+        <% end %>
+      </div>
+
+      <%= link_to "View details", product %>
+    </div>
+  <% end %>
+
+  <% if @allproducts.empty? %>
+    <p>No products match your search.</p>
+  <% end %>
+</div>

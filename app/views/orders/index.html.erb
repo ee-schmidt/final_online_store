@@ -1,0 +1,27 @@
+<% content_for :title, admin? ? "All Orders" : "My Orders" %>
+
+<div class="page-header">
+  <h1><%= admin? ? "All Orders" : "My Order History" %></h1>
+  <% if admin? %>
+    <p class="page-subtitle">
+      Viewing all customer orders.
+      <%= link_to "Open Admin Orders", admin_orders_path %>
+    </p>
+  <% end %>
+</div>
+
+<div id="orders">
+  <% @orders.each do |order| %>
+    <%= render order %>
+    <p class="order-list-link">
+      <%= link_to "View order", order, class: "btn btn-ghost btn-sm" %>
+      <% if admin? && order.user %>
+        <span class="order-customer">— <%= order.user.name %></span>
+      <% end %>
+    </p>
+  <% end %>
+</div>
+
+<% if @orders.empty? %>
+  <p class="empty-state">No orders yet.</p>
+<% end %>

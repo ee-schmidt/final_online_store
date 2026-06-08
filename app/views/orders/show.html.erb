@@ -1,0 +1,20 @@
+<% content_for :title, "Order ##{@order.id}" %>
+
+<h1>Order #<%= @order.id %></h1>
+
+<%= render @order %>
+
+<% if @order.cartitems.any? %>
+  <h2>Items</h2>
+  <ul>
+    <% @order.cartitems.includes(:product).each do |item| %>
+      <li>
+        <%= item.product.name %>
+        — qty <%= item.quantity %>
+        — <%= number_to_currency(item.product.price * item.quantity) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= link_to "Back to orders", orders_path %></p>
