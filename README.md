@@ -79,8 +79,8 @@ All seeded accounts use the password `password`.
 | Name         | Email               | Role  |
 |--------------|---------------------|-------|
 | Admin User   | admin@example.com   | Admin |
-| Alice Johnson| alice@example.com   | User  |
-| Bob Smith    | bob@example.com     | User  |
+| Meg Rawson| meg@example.com   | User  |
+| Matthew Van Dyke    | matthew@example.com     | User  |
 
 ## Known Limitations
 
