@@ -54,8 +54,8 @@ Cartitem
 ```bash
 cd online_store
 bundle install
-bin/rails db:setup
-bin/rails server
+rails db:setup
+rails s
 ```
 
 Visit [http://localhost:3000](http://localhost:3000).
@@ -63,13 +63,7 @@ Visit [http://localhost:3000](http://localhost:3000).
 To reset and reload sample data:
 
 ```bash
-bin/rails db:seed
-```
-
-### Run tests
-
-```bash
-bin/rails test
+rails db:seed
 ```
 
 ## Sample Login Credentials
